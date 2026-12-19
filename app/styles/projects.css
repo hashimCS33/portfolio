@@ -1,0 +1,154 @@
+.project-intro, .project-actions, .back-link, .expand-hint, .context-note, .scope h3, .highlight-list summary, .pager-link span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-intro { justify-content: space-between; padding-top: 24px; color: var(--muted); font-size: 14px; }
+.back-link { min-height: 44px; }
+.back-link:hover, .section-index a:hover, .pager-home:hover, .pager-link:first-child:hover { color: var(--burnt); }
+.project-heading { display: grid; grid-template-columns: 47% 1fr; gap: 3%; align-items: center; margin-block: clamp(24px,3vw,52px) clamp(36px,4vw,64px); }
+.project-heading h1 { font-size: clamp(56px,7.7vw,112px); margin-left: -.05em; letter-spacing: -.047em; line-height: .96; }
+[data-product="gym-management"] .project-heading h1 { font-size: clamp(46px,6.05vw,89px); }
+.project-summary { font-size: clamp(18px,1.45vw,22px); color: #3d403c; line-height: 1.48; text-wrap: pretty; letter-spacing: -.024em; }
+.project-actions { gap: 12px 24px; margin-top: 24px; flex-wrap: wrap; }
+.project-actions .button { min-height: 46px; padding: 10px 18px; }
+.shot-button { position: relative; display: block; width: 100%; cursor: zoom-in; }
+.expand-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  min-height: 42px;
+  padding: 10px 16px;
+  background: #191a18;
+  color: white;
+  box-shadow: 0 1px 4px #0002, inset 0 0 0 1px #ffffff30;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 520;
+}
+.shot-button:hover .expand-hint { background: var(--burnt); }
+.project-facts { display: grid; grid-template-columns: 1fr .83fr 1.3fr 1fr; gap: 18px 3%; margin-block: 32px var(--space); }
+.project-facts dt { color: var(--muted); font: 500 12px var(--font-mono); letter-spacing: .055em; text-transform: uppercase; margin-bottom: 8px; }
+.project-facts dd { font-size: 16px; font-weight: 500; }
+.project-body { display: grid; grid-template-columns: 17% minmax(0,1fr); gap: 5%; }
+.section-index { position: sticky; top: calc(var(--header) + 26px); align-self: start; font-size: 15px; color: var(--muted); }
+.section-index a { display: flex; align-items: center; min-height: 42px; padding-left: 16px; border-left: 1px solid var(--rule); }
+.section-index a[aria-current] { color: var(--ink); border-color: var(--signal); box-shadow: inset 2px 0 var(--signal); font-weight: 600; }
+.project-section { padding-block: clamp(40px,4.6vw,72px); border-top: 1px solid var(--rule); }
+.project-section h2 { margin-bottom: clamp(24px,2.5vw,36px); font-size: clamp(34px,3.45vw,52px); }
+.project-section h3 { font-size: clamp(20px,1.65vw,24px); }
+.overview-list > div, .stack-list > div { display: grid; grid-template-columns: 23% minmax(0,1fr); gap: 14px; }
+.project-section dt { font-weight: 590; font-size: 18px; letter-spacing: -.03em; }
+.overview-list, .feature-grid p, .highlight-list p, .section-text { font-size: clamp(16px,1.25vw,18px); line-height: 1.65; text-wrap: pretty; }
+.overview-list > div + div { margin-top: 22px; }
+.overview-list dd, .feature-grid p, .highlight-list p, .section-text, .stack-list dd, .scope li { color: var(--muted); }
+.context-note { margin-top: 30px; padding: 18px 20px; background: #eaece6; font-size: 15px; gap: 14px; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 30px 5%; }
+.feature-grid li { border-top: 1px solid var(--rule); padding-top: 18px; }
+.feature-grid .mono { color: var(--burnt); }
+.feature-grid h3 { margin: 12px 0 8px; }
+.scope { display: grid; grid-template-columns: 1fr 1fr; margin-top: 36px; }
+.scope > div { padding: clamp(18px,2vw,28px); background: #e7eee6; }
+.scope > div + div { background: #fff0d4; }
+.scope li { margin: 14px 0 0 1em; list-style: disc; font-size: 15px; color: #474944; }
+.stack-list > div { border-block-start: 1px solid var(--rule); padding-block: 19px; align-items: baseline; }
+.stack-list > div:last-child { padding-bottom: 0; }
+.stack-list dd { display: flex; flex-wrap: wrap; font-size: 17px; }
+.stack-list span:not(:last-child)::after { content: "/"; margin-inline: 12px; color: #9b9e96; }
+.workflow-story { display: grid; grid-template-columns: 54% 46%; border-radius: 10px; overflow: hidden; margin-bottom: 32px; }
+.workflow-story .workflow { margin: 0; border-radius: 0; }
+.workflow-visual { display: grid; place-items: center; background: var(--surface); padding: 32px 8%; }
+.workflow-visual:focus-visible { outline-offset: -4px; }
+.workflow-visual img { width: 100%; border-radius: 7px; box-shadow: 0 10px 35px #0002; transition: transform .3s var(--ease); }
+.workflow-visual:hover img { transform: scale(1.025); }
+.workflow-visual .expand-hint { min-height: 34px; padding: 9px; right: 10px; bottom: 10px; }
+[data-product="gym-management"] .workflow-visual { background: #caee44; }
+[data-product="fooda"] .workflow-visual img { width: 145px; border-radius: 18px; }
+@keyframes step-in { from { opacity: .4; transform: translateY(4px); } }
+.workflow { padding: clamp(20px,3vw,40px); background: var(--ink); color: #fbfaf5; margin-block: 20px 32px; border-radius: 10px; }
+.workflow-steps { margin-block: 26px 20px; border-bottom: 1px solid #555750; }
+.workflow-steps button { display: flex; align-items: center; justify-content: space-between; flex: 1; position: relative; min-height: 70px; color: #c9cbc6; font-size: 18px; font-weight: 540; padding: 0 0 12px 5%; }
+.workflow-steps button:first-child { padding-left: 0; }
+.step-label { display: grid; justify-items: start; gap: 6px; }
+.workflow-steps svg { color: #a5a79f; }
+.workflow-steps button:hover { color: white; }
+.workflow-steps button[aria-pressed=true] { color: var(--accent); }
+.step-line { position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .22s var(--ease); }
+.workflow-steps button[aria-pressed=true] .step-line { transform: scaleX(1); }
+.workflow-detail p { animation: step-in .2s var(--ease); min-height: 8em; font-size: 16px; line-height: 1.6; color: #e1e2db; max-width: 78ch; }
+.highlight-list details { border-block-start: 1px solid var(--rule); }
+.highlight-list summary { justify-content: space-between; cursor: pointer; padding-block: 22px; list-style: none; }
+.highlight-list summary::-webkit-details-marker { display: none; }
+.highlight-list summary:hover { color: var(--burnt); }
+.highlight-list details[open] svg { transform: rotate(45deg); }
+.highlight-list p { margin-bottom: 26px; max-width: 76ch; }
+.results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 5%; margin-bottom: 24px; }
+.results > div { display: flex; flex-direction: column-reverse; justify-content: start; padding-top: 16px; border-top: 1px solid var(--rule); gap: 8px; }
+.results dd { font-size: clamp(42px,4.2vw,64px); line-height: 1.1; letter-spacing: -.055em; font-weight: 570; }
+.results dt { font-size: 16px; font-weight: 470; color: var(--muted); letter-spacing: -.01em; }
+.repository .button { overflow-wrap: anywhere; }
+.project-pager { display: grid; align-items: center; grid-template-columns: 1fr auto 1.5fr; gap: 5%; border-top: 1px solid var(--rule); padding-block: 36px; }
+.pager-home, .pager-link:first-child span { color: var(--muted); font-size: 15px; }
+.pager-link { padding-block: 20px; }
+.pager-link strong { display: block; font-size: clamp(23px,2.4vw,38px); line-height: 1.1; font-weight: 590; letter-spacing: -.045em; margin-top: 12px; }
+.pager-link.next { padding: clamp(22px,3vw,40px); background: var(--surface); color: var(--title); border-radius: 10px; }
+.pager-link.next strong { font-size: clamp(30px,3.5vw,56px); margin-block: 28px 6px; }
+.pager-link.next span:first-child { justify-content: space-between; color: var(--detail); }
+.pager-link.next svg { transition: transform .25s var(--ease); }
+.pager-link.next:hover svg { transform: translateX(5px); }
+
+@media (max-width: 1250px) {
+  .workflow-steps button { font-size: 15px; }
+}
+@media (max-width: 1100px) {
+  .project-actions .button, .project-actions .text-link { font-size: 14px; gap: 6px; }
+  .project-actions .button { padding-inline: 12px; }
+  .project-heading { grid-template-columns: 43% 54%; }
+  .project-actions { gap: 10px 16px; }
+  .project-heading h1 { font-size: 7.2vw; }
+  [data-product="gym-management"] .project-heading h1 { font-size: 5.65vw; }
+  .project-facts dd { font-size: 15px; }
+  .project-body { display: block; }
+  .section-index { position: static; margin-bottom: 24px; }
+  .section-index ol { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .section-index a, .section-index a[aria-current] { border: none; padding: 0; box-shadow: none; }
+}
+@media (max-width: 767px) {
+  .project-intro { padding-top: 10px; }
+  .project-heading { display: block; margin-block: 18px 26px; }
+  .project-heading h1 { font-size: min(14.6vw,78px); }
+  [data-product="gym-management"] .project-heading h1 { font-size: min(11.6vw,64px); }
+  .project-summary { font-size: 17px; margin-top: 18px; }
+  .project-actions { margin-top: 20px; }
+  .project-actions .button { min-height: 42px; }
+  .expand-hint { right: 10px; bottom: 10px; padding: 8px 12px; font-size: 12px; min-height: 36px; gap: 6px; }
+  .project-facts { grid-template-columns: 1fr 1fr; gap: 22px; margin-block: 26px 34px; }
+  .project-facts dd { line-height: 1.4; }
+  .section-index ol { gap: 0 18px; font-size: 14px; }
+  .overview-list > div, .stack-list > div, .feature-grid, .scope { grid-template-columns: 1fr; gap: 6px; }
+  .context-note { align-items: start; font-size: 14px; line-height: 1.5; }
+  .feature-grid { gap: 20px; }
+  .feature-grid .mono { float: left; margin: 5px 14px 0 0; }
+  .feature-grid h3 { margin: 0 0 6px; }
+  .stack-list dd { font-size: 16px; }
+  .workflow-story { grid-template-columns: 1fr; }
+  .workflow-visual { grid-row: 1; }
+  .workflow-visual img { max-width: 320px; }
+  .workflow-detail p { min-height: 6.4em; }
+  .workflow { padding: 22px 16px; }
+  .workflow-steps button { font-size: clamp(13px,3.6vw,16px); padding-left: 3%; }
+  .workflow-steps svg { width: 14px; }
+  .workflow-detail p { font-size: 15px; }
+  .results dt { font-size: 14px; }
+  .results dd { font-size: 34px; }
+  .repository .button { font-size: 14px; padding-inline: 14px; }
+  .project-pager { grid-template-columns: 1fr auto; gap: 10px; padding-block: 12px; }
+  .pager-link.next { grid-column: 1 / -1; grid-row: 1; }
+  .pager-link:first-child strong { font-size: 19px; }
+}
+@media (max-width: 380px) {
+  .project-actions { gap: 6px 12px; }
+  .project-actions .button, .project-actions .text-link { font-size: 13px; }
+  .project-actions .button { padding-inline: 9px; }
+  .project-actions .button svg:last-child, .workflow-steps svg { display: none; }
+}

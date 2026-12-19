@@ -1,0 +1,185 @@
+/* Project covers and the larger case study plates use the same source layers. */
+.projects { border-top: 1px solid var(--rule); padding-bottom: var(--space); }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: clamp(32px,3.2vw,52px) clamp(24px,2.3vw,36px); }
+.section-head h2 { font-size: clamp(38px,3.6vw,54px); }
+.section-head sup { font: 500 .32em/1 var(--font-mono); color: var(--burnt); letter-spacing: -.02em; top: -1.7em; margin-left: .54em; }
+.view-switch, .view-switch button { display: flex; align-items: center; }
+.view-switch { gap: 20px; }
+.view-switch button { gap: 7px; min-height: 44px; color: #646660; font-size: 14px; font-weight: 500; }
+.view-switch button:hover, .view-switch button[aria-pressed=true] { color: var(--ink); }
+.view-switch button[aria-pressed=true] svg { color: var(--burnt); }
+
+[data-product="tradecore"] { --surface: #0b3939; --title: #fbfffb; --copy: #c9e4df; --detail: #81efcd; }
+[data-product="fooda"] { --surface: #ffdc91; --title: #103d2c; --copy: #304129; --detail: #264c2d; }
+[data-product="taskflow"] { --surface: #d7e2ff; --title: #112752; --copy: #283f6d; --detail: #284880; }
+[data-product="gym-management"] { --surface: #1a1b19; --title: #f6f7f0; --copy: #dcdfd4; --detail: #cdf33c; }
+.exhibit, .project-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--title);
+  border-radius: 14px;
+  container-type: inline-size;
+}
+.exhibit { display: grid; grid-template-columns: 39% 61%; align-items: center; }
+.exhibit + .exhibit { margin-top: clamp(20px,2.3vw,36px); }
+.exhibit:nth-of-type(even) { grid-template-columns: 61% 39%; }
+.exhibit:nth-of-type(even) .product-art { order: -1; }
+.exhibit-text { padding: 5cqw 0 5cqw 5cqw; }
+[data-view="showcase"] .exhibit:nth-of-type(even) .exhibit-text { padding-inline: 0 5cqw; }
+.exhibit-category { display: flex; align-items: center; gap: 14px; color: var(--detail); }
+.exhibit-category span { display: inline-flex; align-items: center; gap: 14px; }
+.exhibit-category span::after { content: ""; width: 35px; height: 1px; background: currentColor; opacity: .64; }
+.exhibit h3 { margin: 2.3cqw 0 1.4cqw -.042em; font-size: 5.1cqw; letter-spacing: -.05em; line-height: .98; }
+.pitch { color: var(--copy); font-size: clamp(16px,1.61cqw,21px); max-width: 21em; line-height: 1.52; }
+.exhibit .tags { color: var(--copy); font-size: clamp(13px,1.16cqw,16px); margin-top: 1.7cqw; }
+.exhibit-link { transition: none; display: inline-flex; align-items: center; gap: 12px; margin-top: 3.4cqw; font-size: 16px; font-weight: 580; min-height: 42px; }
+.exhibit-link span { border-bottom: 1px solid; }
+.exhibit-link::after { content: ""; position: absolute; inset: 0; z-index: 5; }
+.exhibit-link svg { transition: transform .25s var(--ease); }
+.exhibit-link:hover svg { transform: translate(3px,-3px); }
+.exhibit:has(:focus-visible) { outline: 3px solid #1464dc; outline-offset: 4px; }
+.proof { display: none; }
+
+.product-art { display: grid; place-items: center; min-width: 0; height: 100%; position: relative; z-index: -1; }
+.composition { display: block; width: 100%; aspect-ratio: 1.39; position: relative; perspective: 120cqw; transition: transform .6s var(--ease); }
+.composition > * {
+  display: block;
+  position: absolute;
+  height: auto;
+  box-shadow: 0 .3cqw .6cqw #0001, 0 2cqw 4cqw -1cqw #0c10164f;
+  border-radius: 1cqw;
+}
+@media (hover: hover) {
+  .exhibit:hover .composition, .project-cover:hover .composition { transform: translateY(-.45cqw) scale(1.02); }
+}
+.product-art::before, .product-art::after { content: ""; position: absolute; pointer-events: none; z-index: -1; }
+.shot-image, .desktop-frame { display: block; width: 100%; height: auto; border-radius: inherit; }
+.project-cover .composition { width: 80%; aspect-ratio: 1.68; }
+
+/* TradeCore. A raised invoice sits over the ledger, with the navigation in full view. */
+[data-product="tradecore"] .product-art::before {
+  inset: 0 -10% 0 -18%;
+  background: radial-gradient(ellipse at 58% 104%, #62c2ac 0%, #257665 39%, transparent 75%);
+}
+[data-product="tradecore"] .product-art::after {
+  inset: -45% -40% -48% -20%;
+  background: linear-gradient(#b0f4d638 1px,transparent 1px),linear-gradient(90deg,#b0f4d638 1px,transparent 1px);
+  background-size: 5cqw 5cqw;
+  transform: skewY(-22deg);
+  mask-image: linear-gradient(90deg,transparent 0%, #000 56%);
+}
+.composition .desktop-frame {
+  width: 89%;
+  left: 5%;
+  top: 13%;
+  transform: rotateY(-11deg) rotateX(5deg) rotateZ(-4deg);
+  box-shadow: 0 0 0 .24cqw #fcfff74f, 0 .6cqw .3cqw #02171424, 0 3cqw 5cqw -1cqw #052322a6;
+}
+.invoice { width: 40%; left: 1%; top: 55%; transform: rotate(-4deg); }
+.stock { width: 30%; right: 1%; top: 60%; }
+.project-cover .desktop-frame { width: 85%; left: 8%; top: 10%; transform: rotateY(-6deg) rotateX(3deg) rotateZ(-2deg); }
+.project-cover .invoice { width: 32%; left: -4%; top: 52%; }
+.project-cover .stock { right: -4%; transform: rotate(2deg); }
+
+/* Fooda. Three full-height Android captures on a circular field. */
+[data-product="fooda"] .product-art::before {
+  width: 80%; aspect-ratio: 1; border-radius: 50%; background: #ffb556;
+  box-shadow: 0 0 0 3cqw #ffca74, 0 0 0 3.1cqw #fff0c7, 0 0 0 6cqw #ffcb711c, 0 0 0 6.1cqw #fff0c7;
+}
+[data-product="fooda"] .composition { aspect-ratio: 1.26; }
+.phone-frame, .composition .phone-frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 13% / 6%;
+  background: #121212;
+  padding: .42%;
+  box-shadow: 0 0 0 1px #000,0 0 0 2px #9a958d,0 0 0 3px #222,0 .5cqw .6cqw #311d101c,0 2cqw 3cqw -.6cqw #562b0759;
+}
+.phone-frame img { border-radius: 12% / 5.5%; }
+.composition .phone-frame { width: 26%; top: 16%; left: 10%; transform: rotate(-10deg); }
+.composition .phone-frame:nth-child(2) { width: 29.5%; left: 35.25%; top: 9%; transform: none; z-index: 1; }
+.composition .phone-frame:nth-child(3) { left: 64%; transform: rotate(10deg); }
+[data-product="fooda"] .project-cover .composition { width: 68%; }
+.project-cover .phone-frame:first-child { left: 4%; transform: rotate(-5deg); }
+.project-cover .phone-frame:nth-child(3) { left: 70%; transform: rotate(5deg); }
+
+/* TaskFlow. The queue and assignment are separate readable planes. */
+[data-product="taskflow"] .product-art::before {
+  inset: -50% -25% -50% 12%;
+  background: repeating-linear-gradient(90deg, #9cb7f6 0 10%, #bcd1ff 10% 20%, #cadaff 20% 30%);
+  transform: rotate(28deg);
+  mask-image: linear-gradient(90deg,transparent, #000 88%);
+}
+.queue { width: 82%; left: 5%; top: 10%; transform: rotateY(-9deg) rotateX(8deg) rotateZ(-4deg); }
+.assignment { width: 53%; right: 5%; top: 44%; transform: rotateY(-9deg) rotateZ(-4deg); }
+.project-cover .queue { width: 76%; top: 9%; left: 0; transform: rotate(-2deg); }
+.project-cover .assignment { width: 49%; right: -2%; top: 34%; transform: rotate(2deg); }
+
+/* Gym Management. The roster and arrival confirmation use the app's own lime. */
+[data-product="gym-management"] .product-art::before {
+  inset: -10% 8% -10% 0;
+  transform: skewX(-27deg);
+  background: repeating-linear-gradient(90deg, #c6fa31 0 1px, transparent 1px 1.2cqw);
+  mask-image: linear-gradient(90deg,transparent, #0009 43%, transparent);
+}
+[data-product="gym-management"] .product-art::after { width: 32%; height: 150%; transform: skewX(-27deg); background: #c4ed36; }
+.schedule { width: 79%; left: 8%; top: 9%; border: 1px solid #555751; transform: rotate(3deg); }
+.composition .check-in { width: 49%; right: 7%; top: 67%; border-radius: 1cqw; transform: rotate(3deg); }
+.project-cover .schedule { width: 64%; top: 10%; left: 0; transform: rotate(-3deg); }
+.project-cover .attendance { width: 44%; top: 33%; right: 0; transform: rotate(3deg); }
+.project-cover .check-in { width: 34%; right: 14%; top: 71%; transform: none; }
+
+[data-view="list"] .exhibit {
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  display: block;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+[data-view="list"] .product-art { display: none; }
+[data-view="list"] .exhibit-text { display: grid; grid-template-columns: 32% 1fr auto; gap: 8px 4%; align-items: center; padding: 28px 0; }
+[data-view="list"] .exhibit h3 { font-size: clamp(26px,3cqw,38px); margin: 0; }
+[data-view="list"] .proof { display: block; grid-area: 1/2/3; color: var(--muted); }
+[data-view="list"] .tags { margin: 0; grid-area: 2/1; color: var(--muted); }
+[data-view="list"] .exhibit-link { grid-area: 1/3/3; margin-top: 0; }
+[data-view="list"] .exhibit-category, [data-view="list"] .pitch { display: none; }
+[data-view="list"] .exhibit:hover h3 { color: var(--burnt); }
+
+@media (max-width: 1000px) {
+  .exhibit-category { font-size: 10px; }
+  .exhibit h3 { font-size: 5.5cqw; }
+  .exhibit-link { font-size: 15px; }
+  .exhibit .tags { font-size: 12px; }
+}
+@media (max-width: 767px) {
+  .section-head { gap: 4px; }
+  .section-head h2 { font-size: clamp(22px,7.1vw,38px); }
+  .section-head sup { font-size: 11px; top: -1.1em; }
+  .view-switch { gap: 0; }
+  .view-switch button { width: 38px; justify-content: center; }
+  .view-switch button:last-child { justify-content: flex-end; width: 30px; }
+  .view-switch span, [data-view="list"] .exhibit-link span { display: none; }
+  [data-view="showcase"] .exhibit, [data-view="showcase"] .exhibit:nth-of-type(even) { display: flex; flex-direction: column; align-items: stretch; border-radius: 10px; }
+  [data-view="showcase"] .exhibit .exhibit-text, [data-view="showcase"] .exhibit:nth-of-type(even) .exhibit-text { padding: 8cqw 7cqw 0; }
+  .exhibit h3 { font-size: 10cqw; margin-block: 4cqw 3cqw; }
+  .pitch { max-width: 28em; }
+  .exhibit .tags { font-size: 13px; margin-top: 12px; }
+  .exhibit-link { margin-top: 12px; }
+  .exhibit:nth-of-type(even) .product-art { order: 0; }
+  .product-art { overflow: hidden; }
+  .composition > * { border-radius: 2cqw; }
+  .exhibit .product-art { margin-top: 6px; mask-image: linear-gradient(transparent,#000 9%); }
+  .project-cover .composition, [data-product="fooda"] .project-cover .composition { width: 93%; }
+  .project-cover .product-art { padding-block: 6% 14%; }
+  .project-cover .invoice { left: 1%; }
+  .project-cover .stock { right: 1%; }
+  .project-cover .assignment { right: 0; }
+  .composition .phone-frame { padding: .65%; box-shadow: 0 0 0 1px #181818,0 0 0 1.5px #999,0 0 0 2px #111,0 3cqw 5cqw -.6cqw #562b0759; }
+  [data-product="gym-management"] .product-art::after { height: 110%; border-radius: 4px; }
+  [data-view="list"] .exhibit-text { grid-template-columns: 1fr 40px; padding: 24px 0; }
+  [data-view="list"] .proof { grid-area: 3/1/4/3; font-size: 15px; }
+  [data-view="list"] .exhibit-link { grid-area: 1/2/3; justify-content: center; }
+}
