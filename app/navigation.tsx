@@ -1,18 +1,24 @@
 "use client";
 
+import { useLocale } from "./i18n/use-locale";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-const sections = ["Home", "Projects", "Expertise", "About"];
+import { LanguageSwitch } from "./components/language-switch";
+import { localPath } from "./i18n/locale";
+
+const sections = ["Home", "Projects", "Expertise", "About"] as const;
 
 /**
  * Site header. On the home page it tracks the section in view. On other pages, pass `current`
  * to mark a section as active; the links then lead back to sections of the home page.
  */
 export function Navigation({ current }: { current?: string }) {
+  const { lang, t } = useLocale();
   const home = current === undefined;
-  const prefix = home ? "" : "/";
+  const prefix = home ? "" : localPath(lang);
   const [active, setActive] = useState(current ?? "Home");
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -54,7 +60,7 @@ export function Navigation({ current }: { current?: string }) {
       aria-current={active === label ? (home ? "location" : "true") : undefined}
       onClick={() => setOpen(false)}
     >
-      {label}
+      {t(label)}
       {active === label && <span aria-hidden className="nav-dot hidden md:block" />}
     </Link>
   ));
@@ -67,24 +73,25 @@ export function Navigation({ current }: { current?: string }) {
       }
     }}>
       <div className="page-width header-inner flex items-center justify-between">
-        <Link href={prefix + "#home"} aria-label="Hashim, home" className="brand inline-flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href={prefix + "#home"} aria-label={t("Hashim, home")} className="brand inline-flex items-center gap-3" onClick={() => setOpen(false)}>
           <svg viewBox="0 0 38 32" width="38" aria-hidden="true">
             <path d="M9 1h10L10 31H0zM28 1h10l-9 30H19z" fill="currentColor"/>
             <path d="M17.6 11.5h6L21 20.5h-6z" fill="var(--signal)"/>
           </svg>
-          Hashim
+          {t("Hashim")}
         </Link>
-        <nav aria-label="Main" className="main-nav hidden md:flex">{links}</nav>
-        <div className="flex items-center gap-3">
+        <nav aria-label={t("Main")} className="main-nav hidden md:flex">{links}</nav>
+        <div className="header-tools flex items-center gap-3">
+          <LanguageSwitch />
           <Link className="button header-contact" href={prefix + "#contact"} onClick={() => setOpen(false)}>
-            Get in touch <ArrowUpRight size={17} />
+            {t("Get in touch")} <ArrowUpRight size={17} />
           </Link>
           <button
             ref={trigger}
             className="menu-toggle md:hidden"
             aria-controls={open ? "mobile-nav" : undefined}
             aria-expanded={open}
-            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-label={t(open ? "Close navigation" : "Open navigation")}
             onClick={() => setOpen(!open)}
           >
             {open ? <X /> : <Menu />}
@@ -92,7 +99,7 @@ export function Navigation({ current }: { current?: string }) {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="mobile-nav md:hidden">
+        <nav id="mobile-nav" aria-label={t("Mobile")} className="mobile-nav md:hidden">
           <div className="page-width flex flex-col">{links}</div>
         </nav>
       )}

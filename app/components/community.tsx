@@ -1,3 +1,5 @@
+import { translator } from "../i18n/messages";
+import { type Locale } from "../i18n/locale";
 import { ArrowUpRight } from "lucide-react";
 
 const channels = [
@@ -25,7 +27,8 @@ function ChannelIcon({ name }: { name: string }) {
   );
 }
 
-export function ChannelLinks({ compact = false }: { compact?: boolean }) {
+export function ChannelLinks({ compact = false, lang }: { compact?: boolean; lang: Locale }) {
+  const t = translator(lang);
   return channels.map(({ name, handle, url }) => (
     <a
       key={name}
@@ -35,24 +38,25 @@ export function ChannelLinks({ compact = false }: { compact?: boolean }) {
       rel="noopener noreferrer"
     >
       {!compact && <ChannelIcon name={name} />}
-      <span>{name}{!compact && <span className="channel-handle">{handle}</span>}</span>
+      <span>{name}{!compact && <span dir="ltr" className="channel-handle">{handle}</span>}</span>
       <ArrowUpRight size={compact ? 14 : 20} aria-hidden="true" />
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only"> {t("(opens in a new tab)")}</span>
     </a>
   ));
 }
 
-export function Community() {
+export function Community({ lang }: { lang: Locale }) {
+  const t = translator(lang);
   return (
     <section className="page-width community" id="community" aria-labelledby="community-title">
       <div>
-        <p className="mono">Content &amp; Community</p>
-        <h2 id="community-title">Building Software. <br />Sharing Knowledge<span>.</span></h2>
+        <p className="mono">{t("Content & Community")}</p>
+        <h2 id="community-title">{t("Building Software.")} <br />{t("Sharing Knowledge")}<span>.</span></h2>
         <p className="community-description">
-          I create educational content about software engineering, system design, programming, and AI-powered development workflows.
+          {t("I create educational content about software engineering, system design, programming, and AI-powered development workflows.")}
         </p>
       </div>
-      <div className="channels"><ChannelLinks /></div>
+      <div className="channels"><ChannelLinks lang={lang} /></div>
     </section>
   );
 }

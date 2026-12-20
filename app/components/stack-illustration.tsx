@@ -1,12 +1,15 @@
+import { translator } from "../i18n/messages";
+import { type Locale } from "../i18n/locale";
 import Image from "next/image";
 
 /** The callouts and the image share a coordinate system at every viewport size. */
-export function StackIllustration() {
+export function StackIllustration({ lang }: { lang: Locale }) {
+  const t = translator(lang);
   return (
-    <figure className="stack-figure" aria-label="Three layers of a backend system">
+    <figure className="stack-figure" aria-label={t("Three layers of a backend system")}>
       <Image
         src="/art/system-stack.webp"
-        alt="An exploded stack of three machined plates representing the API, business logic and database."
+        alt={t("An exploded stack of three machined plates representing the API, business logic and database.")}
         width={1080}
         height={1080}
         unoptimized
@@ -23,9 +26,9 @@ export function StackIllustration() {
           </g>
         ))}
       </svg>
-      <span className="layer-api">API layer</span>
-      <span className="layer-logic">Business logic</span>
-      <span className="layer-data">Database</span>
+      <span className="layer-api">{t("API layer")}</span>
+      <span className="layer-logic">{t("Business logic")}</span>
+      <span className="layer-data">{t("Database")}</span>
     </figure>
   );
 }

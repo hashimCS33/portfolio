@@ -9,18 +9,18 @@
 .availability, .availability span, .contact .mono, .actions, .contact-body { display: flex; align-items: center; }
 .availability, .contact .mono { color: #464944; }
 .availability span, .contact .mono { gap: 10px; }
-.availability span + span { border-left: 1px solid #bfc1bb; margin-left: 18px; padding-left: 18px; gap: 6px; }
-.status-dot { display: inline-block; width: 8px; height: 8px; background: #1c995c; border-radius: 50%; box-shadow: 0 0 0 4px #249a5815; margin-left: 3px; }
+.availability span + span { border-inline-start: 1px solid #bfc1bb; margin-inline-start: 18px; padding-inline-start: 18px; gap: 6px; }
+.status-dot { display: inline-block; width: 8px; height: 8px; background: #1c995c; border-radius: 50%; box-shadow: 0 0 0 4px #249a5815; margin-inline-start: 3px; }
 .hero h1 { margin: 26px 0 0 -.052em; font-size: clamp(68px, 8.25vw, 124px); font-weight: 640; letter-spacing: -.046em; line-height: .92; }
 .hero h1 span, .about h2 span, .expertise h2 span, .contact h2 span { color: var(--signal); }
 .intro { color: var(--muted); max-width: 24.75em; margin-top: 26px; font-size: clamp(18px, 1.48vw, 22px); line-height: 1.52; letter-spacing: -.025em; text-wrap: balance; }
 .intro strong { font-weight: 600; color: var(--ink); }
 .actions { margin-top: 32px; gap: 32px; }
 .actions .button { gap: 20px; }
-.actions .github-link svg:last-child { color: var(--muted); margin-left: -5px; }
+.actions .github-link svg:last-child { color: var(--muted); margin-inline-start: -5px; }
 
 /* The guide field fades into the paper, leaving the text column clear. */
-.stack-figure { position: relative; width: 105%; margin-left: -2%; aspect-ratio: 680/560; container-type: inline-size; }
+.stack-figure { position: relative; width: 105%; margin-inline-start: -2%; aspect-ratio: 680/560; container-type: inline-size; }
 .stack-figure::before, .stack-figure::after {
   content: "";
   position: absolute;
@@ -94,7 +94,7 @@
 .sculpture canvas:focus-visible { outline-offset: -10px; }
 .sculpture canvas:active { cursor: grabbing; }
 .sculpture canvas[tabindex="-1"] { cursor: default; }
-.art-controls { position: absolute; right: 0; bottom: 2%; color: #e7e5df; font-size: 13px; }
+.art-controls { position: absolute; inset-inline-end: 0; bottom: 2%; color: #e7e5df; font-size: 13px; }
 .art-controls .icon-button:hover { color: #ff976d; }
 .community {
   display: grid;
@@ -166,7 +166,7 @@
   .intro { font-size: 17px; margin-top: 20px; max-width: 26em; }
   .actions { margin-top: 23px; gap: 25px; }
   .actions .button, .github-link { font-size: 14px; min-height: 46px; }
-  .availability span + span { padding-left: 12px; margin-left: 12px; }
+  .availability span + span { padding-inline-start: 12px; margin-inline-start: 12px; }
   .stack-figure { width: min(100%,450px); margin: 22px 0 28px; }
   .stack-figure::before { inset: -2% -4%; background-size: 13px 13px; }
   .stack-figure span { font-size: 2.7cqw; }

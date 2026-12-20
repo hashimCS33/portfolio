@@ -7,7 +7,7 @@
 .back-link { min-height: 44px; }
 .back-link:hover, .section-index a:hover, .pager-home:hover, .pager-link:first-child:hover { color: var(--burnt); }
 .project-heading { display: grid; grid-template-columns: 47% 1fr; gap: 3%; align-items: center; margin-block: clamp(24px,3vw,52px) clamp(36px,4vw,64px); }
-.project-heading h1 { font-size: clamp(56px,7.7vw,112px); margin-left: -.05em; letter-spacing: -.047em; line-height: .96; }
+.project-heading h1 { font-size: clamp(56px,7.7vw,112px); margin-inline-start: -.05em; letter-spacing: -.047em; line-height: .96; }
 [data-product="gym-management"] .project-heading h1 { font-size: clamp(46px,6.05vw,89px); }
 .project-summary { font-size: clamp(18px,1.45vw,22px); color: #3d403c; line-height: 1.48; text-wrap: pretty; letter-spacing: -.024em; }
 .project-actions { gap: 12px 24px; margin-top: 24px; flex-wrap: wrap; }
@@ -15,7 +15,7 @@
 .shot-button { position: relative; display: block; width: 100%; cursor: zoom-in; }
 .expand-hint {
   position: absolute;
-  right: 18px;
+  inset-inline-end: 18px;
   bottom: 18px;
   min-height: 42px;
   padding: 10px 16px;
@@ -32,7 +32,7 @@
 .project-facts dd { font-size: 16px; font-weight: 500; }
 .project-body { display: grid; grid-template-columns: 17% minmax(0,1fr); gap: 5%; }
 .section-index { position: sticky; top: calc(var(--header) + 26px); align-self: start; font-size: 15px; color: var(--muted); }
-.section-index a { display: flex; align-items: center; min-height: 42px; padding-left: 16px; border-left: 1px solid var(--rule); }
+.section-index a { display: flex; align-items: center; min-height: 42px; padding-inline-start: 16px; border-inline-start: 1px solid var(--rule); }
 .section-index a[aria-current] { color: var(--ink); border-color: var(--signal); box-shadow: inset 2px 0 var(--signal); font-weight: 600; }
 .project-section { padding-block: clamp(40px,4.6vw,72px); border-top: 1px solid var(--rule); }
 .project-section h2 { margin-bottom: clamp(24px,2.5vw,36px); font-size: clamp(34px,3.45vw,52px); }
@@ -50,7 +50,7 @@
 .scope { display: grid; grid-template-columns: 1fr 1fr; margin-top: 36px; }
 .scope > div { padding: clamp(18px,2vw,28px); background: #e7eee6; }
 .scope > div + div { background: #fff0d4; }
-.scope li { margin: 14px 0 0 1em; list-style: disc; font-size: 15px; color: #474944; }
+.scope li { margin-top: 14px; margin-inline-start: 1em; list-style: disc; font-size: 15px; color: #474944; }
 .stack-list > div { border-block-start: 1px solid var(--rule); padding-block: 19px; align-items: baseline; }
 .stack-list > div:last-child { padding-bottom: 0; }
 .stack-list dd { display: flex; flex-wrap: wrap; font-size: 17px; }
@@ -61,14 +61,14 @@
 .workflow-visual:focus-visible { outline-offset: -4px; }
 .workflow-visual img { width: 100%; border-radius: 7px; box-shadow: 0 10px 35px #0002; transition: transform .3s var(--ease); }
 .workflow-visual:hover img { transform: scale(1.025); }
-.workflow-visual .expand-hint { min-height: 34px; padding: 9px; right: 10px; bottom: 10px; }
+.workflow-visual .expand-hint { min-height: 34px; padding: 9px; inset-inline-end: 10px; bottom: 10px; }
 [data-product="gym-management"] .workflow-visual { background: #caee44; }
 [data-product="fooda"] .workflow-visual img { width: 145px; border-radius: 18px; }
 @keyframes step-in { from { opacity: .4; transform: translateY(4px); } }
 .workflow { padding: clamp(20px,3vw,40px); background: var(--ink); color: #fbfaf5; margin-block: 20px 32px; border-radius: 10px; }
 .workflow-steps { margin-block: 26px 20px; border-bottom: 1px solid #555750; }
-.workflow-steps button { display: flex; align-items: center; justify-content: space-between; flex: 1; position: relative; min-height: 70px; color: #c9cbc6; font-size: 18px; font-weight: 540; padding: 0 0 12px 5%; }
-.workflow-steps button:first-child { padding-left: 0; }
+.workflow-steps button { display: flex; align-items: center; justify-content: space-between; flex: 1; position: relative; min-height: 70px; color: #c9cbc6; font-size: 18px; font-weight: 540; padding-bottom: 12px; padding-inline-start: 5%; }
+.workflow-steps button:first-child { padding-inline-start: 0; }
 .step-label { display: grid; justify-items: start; gap: 6px; }
 .workflow-steps svg { color: #a5a79f; }
 .workflow-steps button:hover { color: white; }
@@ -121,14 +121,14 @@
   .project-summary { font-size: 17px; margin-top: 18px; }
   .project-actions { margin-top: 20px; }
   .project-actions .button { min-height: 42px; }
-  .expand-hint { right: 10px; bottom: 10px; padding: 8px 12px; font-size: 12px; min-height: 36px; gap: 6px; }
+  .expand-hint { inset-inline-end: 10px; bottom: 10px; padding: 8px 12px; font-size: 12px; min-height: 36px; gap: 6px; }
   .project-facts { grid-template-columns: 1fr 1fr; gap: 22px; margin-block: 26px 34px; }
   .project-facts dd { line-height: 1.4; }
   .section-index ol { gap: 0 18px; font-size: 14px; }
   .overview-list > div, .stack-list > div, .feature-grid, .scope { grid-template-columns: 1fr; gap: 6px; }
   .context-note { align-items: start; font-size: 14px; line-height: 1.5; }
   .feature-grid { gap: 20px; }
-  .feature-grid .mono { float: left; margin: 5px 14px 0 0; }
+  .feature-grid .mono { float: inline-start; margin-top: 5px; margin-inline-end: 14px; }
   .feature-grid h3 { margin: 0 0 6px; }
   .stack-list dd { font-size: 16px; }
   .workflow-story { grid-template-columns: 1fr; }
@@ -136,7 +136,7 @@
   .workflow-visual img { max-width: 320px; }
   .workflow-detail p { min-height: 6.4em; }
   .workflow { padding: 22px 16px; }
-  .workflow-steps button { font-size: clamp(13px,3.6vw,16px); padding-left: 3%; }
+  .workflow-steps button { font-size: clamp(13px,3.6vw,16px); padding-inline-start: 3%; }
   .workflow-steps svg { width: 14px; }
   .workflow-detail p { font-size: 15px; }
   .results dt { font-size: 14px; }

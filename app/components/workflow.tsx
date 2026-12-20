@@ -19,7 +19,7 @@ export function Workflow({ workflow }: { workflow: WorkflowData }) {
             aria-pressed={selected === index}
             aria-controls={id + "detail"}
           >
-            <span className="step-label"><span className="mono" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{step.label}</span>
+            <span className="step-label"><span className="mono" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><bdi>{step.label}</bdi></span>
             {index < workflow.steps.length - 1 && <ArrowRight size={17} aria-hidden="true" />}
             <span className="step-line" aria-hidden />
           </button>

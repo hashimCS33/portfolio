@@ -6,7 +6,7 @@
   border-radius: 8px;
   border: 1px solid var(--rule);
 }
-.tour-screen .expand-hint { right: 10px; bottom: 10px; min-height: 38px; padding: 11px; }
+.tour-screen .expand-hint { inset-inline-end: 10px; bottom: 10px; min-height: 38px; padding: 11px; }
 .tour-screen .expand-hint:hover { background: var(--burnt); }
 .tour-controls { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding-block: 20px; }
 .tour-controls .mono { color: var(--burnt); margin-bottom: 8px; letter-spacing: .02em; }
@@ -68,7 +68,7 @@
 .lightbox-label { display: flex; align-items: baseline; gap: 14px; font-size: 15px; font-weight: 560; }
 .lightbox-count { color: #c8c9c2; font: 400 13px var(--font-mono); }
 .lightbox-bar .icon-button { flex-shrink: 0; border-color: #52534d; }
-.lightbox-bar .zoom-toggle { margin-left: auto; }
+.lightbox-bar .zoom-toggle { margin-inline-start: auto; }
 .lightbox-stage { position: relative; min-height: 0; min-width: 0; padding-inline: clamp(72px,6vw,100px); }
 .image-viewport { display: flex; height: 100%; width: 100%; overflow: auto; overscroll-behavior: contain; }
 .image-zoom { display: block; margin: auto; flex-shrink: 0; cursor: zoom-in; width: 100%; height: 100%; }
@@ -91,8 +91,8 @@
   transform: translateY(-50%);
 }
 .lightbox .icon-button:hover, .lightbox-nav:hover { color: var(--paper); background: #41423d; }
-.lightbox-nav.previous { left: clamp(10px,1.5vw,28px); }
-.lightbox-nav.next { right: clamp(10px,1.5vw,28px); }
+.lightbox-nav.previous { inset-inline-start: clamp(10px,1.5vw,28px); }
+.lightbox-nav.next { inset-inline-end: clamp(10px,1.5vw,28px); }
 .lightbox-caption { max-width: 60em; margin-inline: auto; padding: 16px; font-size: 15px; text-align: center; text-wrap: pretty; }
 .lightbox-strip { display: flex; justify-content: safe center; gap: 10px; padding: 6px 16px 20px; overflow-x: auto; scrollbar-width: none; }
 .lightbox-strip button { display: block; height: 56px; width: max-content; border-radius: 4px; overflow: hidden; opacity: .55; transition: opacity 180ms; }
@@ -112,13 +112,13 @@
   .tour-controls { font-size: 14px; min-height: 146px; gap: 10px; }
   .tour-controls .mono { font-size: 10px; }
   .tour.mobile .phone-frame { width: min(55%,215px); }
-  .tour-screen .expand-hint { right: 4px; bottom: 4px; padding: 8px; min-height: 32px; }
+  .tour-screen .expand-hint { inset-inline-end: 4px; bottom: 4px; padding: 8px; min-height: 32px; }
   .lightbox-bar { padding: 10px 14px; gap: 8px; }
   .lightbox-label { display: grid; gap: 2px; font-size: 14px; }
   .lightbox-stage { padding: 0 6px 62px; }
   .lightbox-nav { top: auto; bottom: 2px; width: 44px; height: 44px; transform: none; }
-  .lightbox-nav.previous { left: calc(50% - 56px); }
-  .lightbox-nav.next { right: calc(50% - 56px); }
+  .lightbox-nav.previous { inset-inline-start: calc(50% - 56px); }
+  .lightbox-nav.next { inset-inline-end: calc(50% - 56px); }
   .lightbox-caption { font-size: 14px; }
   .lightbox-strip { display: none; }
 }
@@ -126,7 +126,7 @@
   .lightbox-strip { display: none; }
   .lightbox-stage { padding: 0 60px; }
   .lightbox-nav { top: 50%; transform: translateY(-50%); }
-  .lightbox-nav.previous { left: 6px; }
-  .lightbox-nav.next { right: 6px; }
+  .lightbox-nav.previous { inset-inline-start: 6px; }
+  .lightbox-nav.next { inset-inline-end: 6px; }
   .lightbox-bar, .lightbox-caption { padding-block: 6px; }
 }

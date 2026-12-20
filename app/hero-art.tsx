@@ -1,10 +1,13 @@
 "use client";
 
+import { useLocale } from "./i18n/use-locale";
+
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Rotate3d } from "lucide-react";
 import { mountSculpture } from "./sculpture";
 
 export function HeroArt() {
+  const { t } = useLocale();
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<ReturnType<typeof mountSculpture>>(undefined);
   const drag = useRef<{x: number; y: number} | null>(null);
@@ -50,7 +53,7 @@ export function HeroArt() {
       <div className="sculpture">
         <canvas
           ref={canvas}
-          aria-label="A knot woven from flowing particles. Use the arrow keys to rotate."
+          aria-label={t("A knot woven from flowing particles. Use the arrow keys to rotate.")}
           role="img"
           tabIndex={ready ? 0 : -1}
           onKeyDown={(event) => {
@@ -77,11 +80,11 @@ export function HeroArt() {
       </div>
       {ready && (
         <div className="art-controls flex items-center gap-4">
-          <span className="inline-flex items-center gap-2"><Rotate3d size={16} /> Drag to rotate</span>
+          <span className="inline-flex items-center gap-2"><Rotate3d size={16} /> {t("Drag to rotate")}</span>
           <button
             type="button"
             className="icon-button"
-            aria-label={paused ? "Play animation" : "Pause animation"}
+            aria-label={t(paused ? "Play animation" : "Pause animation")}
             onClick={() => {
               engine.current?.pause(!paused);
               setPaused(!paused);

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "../../i18n/use-locale";
+
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
 import Image from "next/image";
@@ -8,6 +10,7 @@ import { ScreenshotFrame } from "../screenshot-frame";
 import { ScreenshotButton, type GalleryItem } from "./gallery-provider";
 
 export function ScreenshotGroups({ items, platform }: { items: GalleryItem[]; platform: Platform }) {
+  const { t } = useLocale();
   const [index, setIndex] = useState(0);
   const preview = useRef<HTMLDivElement>(null);
   const current = items[index];
@@ -29,12 +32,12 @@ export function ScreenshotGroups({ items, platform }: { items: GalleryItem[]; pl
         </ScreenshotButton>
         <div className="tour-controls">
           <div aria-live="polite" aria-atomic="true">
-            <p className="mono">{String(index + 1).padStart(2, "0")} / {count} · {current.group}</p>
+            <p className="mono"><bdi dir="ltr">{String(index + 1).padStart(2, "0")} / {count}</bdi> · {current.group}</p>
             <p>{current.shot.caption}</p>
           </div>
           <div className="flex gap-2">
-            <button className="icon-button" onClick={() => setIndex((index + count - 1) % count)} aria-label="Previous tour screen"><ArrowLeft size={18} /></button>
-            <button className="icon-button" onClick={() => setIndex((index + 1) % count)} aria-label="Next tour screen"><ArrowRight size={18} /></button>
+            <button className="icon-button" onClick={() => setIndex((index + count - 1) % count)} aria-label={t("Previous tour screen")}><ArrowLeft size={18} /></button>
+            <button className="icon-button" onClick={() => setIndex((index + 1) % count)} aria-label={t("Next tour screen")}><ArrowRight size={18} /></button>
           </div>
         </div>
       </div>
@@ -47,7 +50,7 @@ export function ScreenshotGroups({ items, platform }: { items: GalleryItem[]; pl
                 <button
                   key={shot.src}
                   type="button"
-                  aria-label={`Show screen ${position + 1}. ${shot.caption}`}
+                  aria-label={`${t("Show screen")} ${position + 1}. ${shot.caption}`}
                   aria-pressed={position === index}
                   onClick={() => {
                     setIndex(position);

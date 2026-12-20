@@ -27,23 +27,23 @@ function Layers({ project, expanded }: ArtProps) {
         <>
           <ScreenshotFrame shot={project.cover} platform="web" eager
             sizes={expanded ? "(max-width: 767px) 90vw, (max-width: 1500px) 60vw, 910px" : "(max-width: 767px) 86vw, (max-width: 1500px) 48vw, 710px"} />
-          <Image className="invoice" src={invoice} alt="Printed invoice" unoptimized loading={loading} />
-          {expanded && <Image className="stock" src={stock} alt="Warehouse stock distribution" unoptimized loading="eager" />}
+          <Image className="invoice" src={invoice} alt="" unoptimized loading={loading} />
+          {expanded && <Image className="stock" src={stock} alt="" unoptimized loading="eager" />}
         </>
       );
     case "taskflow":
       return (
         <>
-          <Image className="queue" src={queue} alt="Admin task queue and filters" unoptimized loading={loading} />
-          <Image className="assignment" src={assignment} alt="Reassigning a task" unoptimized loading={loading} />
+          <Image className="queue" src={queue} alt="" unoptimized loading={loading} />
+          <Image className="assignment" src={assignment} alt="" unoptimized loading={loading} />
         </>
       );
     case "gym-management":
       return (
         <>
-          <Image className="schedule" src={schedule} alt="Class schedule and remaining seats" unoptimized loading={loading} />
-          {expanded && <Image className="attendance" src={attendance} alt="Coach attendance records" unoptimized loading="eager" />}
-          <Image className="check-in" src={checkIn} alt="Front desk check-in confirmation" unoptimized loading={loading} />
+          <Image className="schedule" src={schedule} alt="" unoptimized loading={loading} />
+          {expanded && <Image className="attendance" src={attendance} alt="" unoptimized loading="eager" />}
+          <Image className="check-in" src={checkIn} alt="" unoptimized loading={loading} />
         </>
       );
   }

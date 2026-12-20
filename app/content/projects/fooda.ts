@@ -4,8 +4,8 @@ import type { FeaturedProject } from "../types";
 const shot = screenshots("fooda", "mobile");
 
 const home = shot(
-  "04-home",
-  "Fooda home screen greeting Sara Ahmed, with a search field, category chips and a grid of products with ratings and favorite buttons.",
+  "04-home-adam",
+  "Fooda home screen greeting Adam, with a search field, category chips and a grid of products with ratings and favorite buttons.",
   "Home: products from the API with search, category chips and ratings.",
 );
 const details = shot(
@@ -63,7 +63,7 @@ export const fooda: FeaturedProject = {
       title: "Browsing and customizing",
       shots: [
         shot(
-          "05-categories-classic",
+          "05-categories-classic-adam",
           "Home screen with the Classic category chip selected, showing a Cheese Burger and a Classic Burger.",
           "Filtering the menu with a category chip.",
         ),
@@ -91,7 +91,7 @@ export const fooda: FeaturedProject = {
           "Order history loaded from the API.",
         ),
         shot(
-          "11-profile",
+          "11-profile-adam",
           "Profile screen with photo controls, name, email and delivery address fields, a payment card section and a Save changes button.",
           "Profile with name, email, address and photo.",
         ),

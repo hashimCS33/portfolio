@@ -1,9 +1,12 @@
 "use client";
 
+import { useLocale } from "../../i18n/use-locale";
+
 import { useEffect, useState } from "react";
 
 /** Sticky list of the page's sections that marks the one currently being read. */
 export function SectionIndex({ sections }: { sections: { id: string; label: string }[] }) {
+  const { t } = useLocale();
   const [active, setActive] = useState(sections[0].id);
 
   useEffect(() => {
@@ -24,7 +27,7 @@ export function SectionIndex({ sections }: { sections: { id: string; label: stri
   }, [sections]);
 
   return (
-    <nav className="section-index" aria-label="On this page">
+    <nav className="section-index" aria-label={t("On this page")}>
       <ol>
         {sections.map(section => (
           <li key={section.id}>

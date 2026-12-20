@@ -8,7 +8,7 @@ import { ScreenshotButton } from "../gallery/gallery-provider";
 
 const examples: Record<FeaturedProject["slug"], { file: string; crop?: StaticImageData }> = {
   tradecore: { file: "15-warehouse-stock-transfer", crop: transfer },
-  fooda: { file: "05-categories-classic" },
+  fooda: { file: "05-categories-classic-adam" },
   taskflow: { file: "10-task-details", crop: status },
   "gym-management": { file: "22-class-booking-confirmed", crop: booking },
 };

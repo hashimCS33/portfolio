@@ -1,3 +1,5 @@
+import { localPath, type Locale } from "../../i18n/locale";
+import { translator } from "../../i18n/messages";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Info, MonitorSmartphone, Plus } from "lucide-react";
@@ -17,23 +19,25 @@ export function ProjectSection({ id, title, children }: { id: string; title: str
   );
 }
 
-export function Overview({ project }: { project: FeaturedProject }) {
+export function Overview({ project, lang }: { project: FeaturedProject; lang: Locale }) {
+  const t = translator(lang);
   const { problem, purpose, audience } = project.overview;
   return (
-    <ProjectSection id="overview" title="Project overview">
+    <ProjectSection id="overview" title={t("Project overview")}>
       <dl className="overview-list">
-        <div><dt>The problem</dt><dd>{problem}</dd></div>
-        <div><dt>What it does</dt><dd>{purpose}</dd></div>
-        <div><dt>Who it’s for</dt><dd>{audience}</dd></div>
+        <div><dt>{t("The problem")}</dt><dd>{problem}</dd></div>
+        <div><dt>{t("What it does")}</dt><dd>{purpose}</dd></div>
+        <div><dt>{t("Who it’s for")}</dt><dd>{audience}</dd></div>
       </dl>
       <p className="context-note"><MonitorSmartphone size={18} aria-hidden="true" />{project.context}</p>
     </ProjectSection>
   );
 }
 
-export function Features({ project }: { project: FeaturedProject }) {
+export function Features({ project, lang }: { project: FeaturedProject; lang: Locale }) {
+  const t = translator(lang);
   return (
-    <ProjectSection id="features" title="Key features">
+    <ProjectSection id="features" title={t("Key features")}>
       <ul className="feature-grid" role="list">
         {project.features.map((feature, index) => (
           <li key={feature.title}>
@@ -46,11 +50,11 @@ export function Features({ project }: { project: FeaturedProject }) {
       {project.scope && (
         <div className="scope">
           <div>
-            <h3><Check size={18} aria-hidden="true" /> Working end to end</h3>
+            <h3><Check size={18} aria-hidden="true" /> {t("Working end to end")}</h3>
             <ul>{project.scope.implemented.map(item => <li key={item}>{item}</li>)}</ul>
           </div>
           <div>
-            <h3><Info size={18} aria-hidden="true" /> Interface only in this build</h3>
+            <h3><Info size={18} aria-hidden="true" /> {t("Interface only in this build")}</h3>
             <ul>{project.scope.interfaceOnly.map(item => <li key={item}>{item}</li>)}</ul>
           </div>
         </div>
@@ -59,14 +63,15 @@ export function Features({ project }: { project: FeaturedProject }) {
   );
 }
 
-export function Stack({ project }: { project: FeaturedProject }) {
+export function Stack({ project, lang }: { project: FeaturedProject; lang: Locale }) {
+  const t = translator(lang);
   return (
-    <ProjectSection id="stack" title="Technology stack">
+    <ProjectSection id="stack" title={t("Technology stack")}>
       <dl className="stack-list">
         {project.stackGroups.map(group => (
           <div key={group.label}>
             <dt>{group.label}</dt>
-            <dd>{group.items.map(item => <span key={item}>{item}</span>)}</dd>
+            <dd>{group.items.map(item => <span key={item}><bdi>{item}</bdi></span>)}</dd>
           </div>
         ))}
       </dl>
@@ -74,9 +79,10 @@ export function Stack({ project }: { project: FeaturedProject }) {
   );
 }
 
-export function Highlights({ project }: { project: FeaturedProject }) {
+export function Highlights({ project, lang }: { project: FeaturedProject; lang: Locale }) {
+  const t = translator(lang);
   return (
-    <ProjectSection id="engineering" title="Engineering highlights">
+    <ProjectSection id="engineering" title={t("Engineering highlights")}>
       {project.workflow && (
         <div className="workflow-story">
           <Workflow workflow={project.workflow} />
@@ -95,16 +101,17 @@ export function Highlights({ project }: { project: FeaturedProject }) {
   );
 }
 
-export function Testing({ project }: { project: FeaturedProject }) {
+export function Testing({ project, lang }: { project: FeaturedProject; lang: Locale }) {
+  const t = translator(lang);
   const { summary, results } = project.testing;
   return (
-    <ProjectSection id="testing" title="Testing and quality">
+    <ProjectSection id="testing" title={t("Testing and quality")}>
       {results && (
         <dl className="results">
           {results.map(result => (
             <div key={result.label}>
               <dt>{result.label}</dt>
-              <dd>{result.value}</dd>
+              <dd dir="ltr">{result.value}</dd>
             </div>
           ))}
         </dl>
@@ -114,13 +121,14 @@ export function Testing({ project }: { project: FeaturedProject }) {
   );
 }
 
-export function Repository({ project }: { project: FeaturedProject }) {
+export function Repository({ project, lang }: { project: FeaturedProject; lang: Locale }) {
+  const t = translator(lang);
   const url = repositoryUrl(project.repository);
   return (
-    <ProjectSection id="repository" title="Repository">
+    <ProjectSection id="repository" title={t("Repository")}>
       <div className="repository flex flex-wrap items-center gap-x-8 gap-y-5">
         <a className="button secondary" href={url} target="_blank" rel="noopener noreferrer">
-          <GitHubIcon size={18} /> hashimCS33/{project.repository} <ArrowUpRight size={16} />
+          <GitHubIcon size={18} /> <bdi dir="ltr">hashimCS33/{project.repository}</bdi> <ArrowUpRight size={16} />
         </a>
         {project.report && (
           <a className="text-link" href={url + "/" + project.report.path} target="_blank" rel="noopener noreferrer">
@@ -132,16 +140,17 @@ export function Repository({ project }: { project: FeaturedProject }) {
   );
 }
 
-export function ProjectPager({ previous, next }: { previous: FeaturedProject; next: FeaturedProject }) {
+export function ProjectPager({ previous, next, lang }: { previous: FeaturedProject; next: FeaturedProject; lang: Locale }) {
+  const t = translator(lang);
   return (
-    <nav className="project-pager" aria-label="More projects">
-      <Link href={"/projects/" + previous.slug} className="pager-link">
-        <span><ArrowLeft size={16} aria-hidden="true" /> Previous project</span>
+    <nav className="project-pager" aria-label={t("More projects")}>
+      <Link href={localPath(lang, "/projects/" + previous.slug)} className="pager-link">
+        <span><ArrowLeft size={16} aria-hidden="true" /> {t("Previous project")}</span>
         <strong>{previous.name}</strong>
       </Link>
-      <Link href="/#projects" className="pager-home">All projects</Link>
-      <Link href={"/projects/" + next.slug} className="pager-link next" data-product={next.slug}>
-        <span>Next project <ArrowRight size={16} aria-hidden="true" /></span>
+      <Link href={localPath(lang) + "#projects"} className="pager-home">{t("All projects")}</Link>
+      <Link href={localPath(lang, "/projects/" + next.slug)} className="pager-link next" data-product={next.slug}>
+        <span>{t("Next project")} <ArrowRight size={16} aria-hidden="true" /></span>
         <strong>{next.name}</strong>
         <span>{next.category}</span>
       </Link>

@@ -2,7 +2,7 @@
 .projects { border-top: 1px solid var(--rule); padding-bottom: var(--space); }
 .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: clamp(32px,3.2vw,52px) clamp(24px,2.3vw,36px); }
 .section-head h2 { font-size: clamp(38px,3.6vw,54px); }
-.section-head sup { font: 500 .32em/1 var(--font-mono); color: var(--burnt); letter-spacing: -.02em; top: -1.7em; margin-left: .54em; }
+.section-head sup { font: 500 .32em/1 var(--font-mono); color: var(--burnt); letter-spacing: -.02em; top: -1.7em; margin-inline-start: .54em; }
 .view-switch, .view-switch button { display: flex; align-items: center; }
 .view-switch { gap: 20px; }
 .view-switch button { gap: 7px; min-height: 44px; color: #646660; font-size: 14px; font-weight: 500; }
@@ -26,7 +26,7 @@
 .exhibit + .exhibit { margin-top: clamp(20px,2.3vw,36px); }
 .exhibit:nth-of-type(even) { grid-template-columns: 61% 39%; }
 .exhibit:nth-of-type(even) .product-art { order: -1; }
-.exhibit-text { padding: 5cqw 0 5cqw 5cqw; }
+.exhibit-text { padding-block: 5cqw; padding-inline-start: 5cqw; }
 [data-view="showcase"] .exhibit:nth-of-type(even) .exhibit-text { padding-inline: 0 5cqw; }
 .exhibit-category { display: flex; align-items: center; gap: 14px; color: var(--detail); }
 .exhibit-category span { display: inline-flex; align-items: center; gap: 14px; }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "../../i18n/use-locale";
+
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type TouchEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -14,6 +16,8 @@ export function Lightbox({ items, index, label, onChange, onClose }: {
   onChange: (index: number) => void;
   onClose: () => void;
 }) {
+  const { lang, t } = useLocale();
+  const rtl = lang === "ar";
   const dialog = useRef<HTMLDialogElement>(null);
   const strip = useRef<HTMLOListElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -83,8 +87,8 @@ export function Lightbox({ items, index, label, onChange, onClose }: {
       event.preventDefault();
       return;
     }
-    if (event.key === "ArrowRight") next();
-    else if (event.key === "ArrowLeft") previous();
+    if (event.key === (rtl ? "ArrowLeft" : "ArrowRight")) next();
+    else if (event.key === (rtl ? "ArrowRight" : "ArrowLeft")) previous();
     else if (event.key === "Home") go(0);
     else if (event.key === "End") go(count - 1);
     else return;
@@ -99,7 +103,7 @@ export function Lightbox({ items, index, label, onChange, onClose }: {
     const dy = event.changedTouches[0].clientY - start.y;
     // Only a mostly horizontal swipe changes the image, so vertical gestures are left alone.
     if (Math.abs(dx) > swipeDistance && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0) next();
+      if (rtl ? dx > 0 : dx < 0) next();
       else previous();
     }
   }
@@ -117,12 +121,12 @@ export function Lightbox({ items, index, label, onChange, onClose }: {
       <div className="lightbox-bar">
         <p className="lightbox-label">
           <span>{group}</span>
-          <span className="lightbox-count">{index + 1} of {count}</span>
+          <span className="lightbox-count">{index + 1} {t("of")} {count}</span>
         </p>
-        <button type="button" className="icon-button zoom-toggle" onClick={toggleZoom} aria-label={zoomed ? "Fit to screen" : "Zoom in"}>
+        <button type="button" className="icon-button zoom-toggle" onClick={toggleZoom} aria-label={t(zoomed ? "Fit to screen" : "Zoom in")}>
           {zoomed ? <ZoomOut size={20} /> : <ZoomIn size={20} />}
         </button>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Close viewer">
+        <button type="button" className="icon-button" onClick={onClose} aria-label={t("Close viewer")}>
           <X size={20} />
         </button>
       </div>
@@ -134,19 +138,19 @@ export function Lightbox({ items, index, label, onChange, onClose }: {
         }}
         onTouchEnd={handleTouchEnd}
       >
-        <button type="button" className="lightbox-nav previous" onClick={previous} aria-label="Previous screenshot">
+        <button type="button" className="lightbox-nav previous" onClick={previous} aria-label={t("Previous screenshot")}>
           <ChevronLeft size={24} />
         </button>
         <div
           ref={viewport}
-          className="image-viewport"
+          className="image-viewport" dir="ltr"
           data-zoomed={zoomed}
           onClick={event => { if (event.target === event.currentTarget) onClose(); }}
         >
           <button
             className="image-zoom"
             type="button"
-            aria-label={(zoomed ? "Fit to screen. " : "Zoom in. ") + shot.alt}
+            aria-label={t(zoomed ? "Fit to screen" : "Zoom in") + ". " + shot.alt}
             onClick={toggleZoom}
           >
             <Image
@@ -161,23 +165,23 @@ export function Lightbox({ items, index, label, onChange, onClose }: {
             />
           </button>
         </div>
-        {!zoomed && <span className="zoom-hint" aria-hidden>Tap a detail to zoom</span>}
-        <button type="button" className="lightbox-nav next" onClick={next} aria-label="Next screenshot">
+        {!zoomed && <span className="zoom-hint" aria-hidden>{t("Tap a detail to zoom")}</span>}
+        <button type="button" className="lightbox-nav next" onClick={next} aria-label={t("Next screenshot")}>
           <ChevronRight size={24} />
         </button>
       </div>
       <p className="lightbox-caption" aria-live="polite">
-        <span className="sr-only">Screenshot {index + 1} of {count}: </span>
+        <span className="sr-only">{t("Screenshot")} {index + 1} {t("of")} {count}: </span>
         {shot.caption}
       </p>
-      <ol ref={strip} className="lightbox-strip" aria-label="All screenshots">
+      <ol ref={strip} className="lightbox-strip" aria-label={t("All screenshots")}>
         {items.map((item, position) => (
           <li key={item.shot.src}>
             <button
               type="button"
               onClick={() => go(position)}
               aria-current={position === index ? "true" : undefined}
-              aria-label={`Screenshot ${position + 1}: ${item.shot.caption}`}
+              aria-label={`${t("Screenshot")} ${position + 1}: ${item.shot.caption}`}
             >
               <Image src={item.shot.src} width={item.shot.width} height={item.shot.height} alt="" sizes="120px" quality={75} />
             </button>

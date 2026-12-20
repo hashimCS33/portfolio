@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "../../i18n/use-locale";
+
 import { createContext, use, useState, type ReactNode } from "react";
 import type { Screenshot } from "../../content/types";
 import { Lightbox } from "./lightbox";
@@ -43,6 +45,7 @@ export function ScreenshotButton({ index, caption, className, children }: {
   className?: string;
   children: ReactNode;
 }) {
+  const { t } = useLocale();
   const open = use(OpenScreenshot);
   return (
     <button
@@ -50,7 +53,7 @@ export function ScreenshotButton({ index, caption, className, children }: {
       className={className ? "shot-button " + className : "shot-button"}
       onClick={() => open(index)}
       aria-haspopup="dialog"
-      aria-label={"Open gallery. " + caption}
+      aria-label={t("Open gallery") + ". " + caption}
     >
       {children}
     </button>
